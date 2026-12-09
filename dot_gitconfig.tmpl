@@ -1,58 +1,62 @@
 [user]
-name = {{ .name | quote }}
-email = {{ .email | quote }}
-
+        name = {{ .name | quote }}
+        email = {{ .email | quote }}
 [color]
-ui = true
-
+        ui = true
 [color "branch"]
-current = yellow reverse
-local = yellow
-remote = green
+        current = yellow reverse
+        local = yellow
+        remote = green
 
 [color "diff"]
-frag = magenta bold
-meta = yellow bold
-new = green bold
-old = red bold
+        frag = magenta bold
+        meta = yellow bold
+        new = green bold
+        old = red bold
 
 [color "status"]
-added = yellow
-changed = green
-untracked = red
-
+        added = yellow
+        changed = green
+        untracked = red
+[init]
+	defaultBranch = production
+[push]
+        default = simple
+	autoSetupRemote = true
 [core]
-editor = vim
-excludesFile = ~/.gitignore
-quotepath = false
-
+        autocrlf = false
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
 [diff]
-tool = vimdiff
-
+	tool = meld
+[difftool "meld"]
+	trustExitCode = true
+[merge]
+	tool = meld
+[mergetool "meld"]
+	trustExitCode = true
 [difftool]
-prompt = false
+	prompt = false
 
 [merge]
 tool = vimdiff
 
 [alias]
-lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
-sr = !git diff remotes/origin/$(git rev-parse --abbrev-ref HEAD)..origin/$(git rev-parse --abbrev-ref HEAD)
-st = status -s
-sl = shortlog -s -n
-url = config --get remote.origin.url
-root = rev-parse --show-toplevel
-pushthis = !git push origin $(git rev-parse --abbrev-ref HEAD) --tags
-fp = fetch -p
-
-[push]
-default = simple
+        lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+        sr = !git diff remotes/origin/$(git rev-parse --abbrev-ref HEAD)..origin/$(git rev-parse --abbrev-ref HEAD)
+        st = status -s
+        sl = shortlog -s -n
+        url = config --get remote.origin.url
+        root = rev-parse --show-toplevel
+        pushthis = !git push origin $(git rev-parse --abbrev-ref HEAD) --tags
+        fp = fetch -p
 
 [gpg "x509"]
-program = smimesign
+        program = smimesign
 
 [gpg]
-format = x509
+        format = x509
 
-[init]
-	defaultBranch = main
